@@ -1,17 +1,13 @@
-# commands/guess.py
-
 from luffa_bot_sdk import CommandRouter, Message
 from endless_sdk import EndlessClient
 
 router = CommandRouter()
 
-# Configura o cliente on-chain
 client = EndlessClient(
     rpc_url="https://testnet.endlesschain.io",
     private_key="SUA_PRIVATE_KEY_AQUI"
 )
 
-# Endereço do contrato guess_number
 CONTRACT_ADDR = "0xSEU_CONTRATO"
 MODULE_NAME = "guess_number"
 FUNC_NAME = "guess"
@@ -32,10 +28,13 @@ async def guess_number_cmd(msg: Message):
             args=[number]
         )
 
-        if result["success"]:
-            await msg.reply(f"🎉 Você acertou! O número era realmente **{number}**!")
+        # Debug opcional
+        # await msg.reply(f"Debug: {result}")
+
+        if "success" in result and result["success"]:
+            await msg.reply(f"🎉 Você acertou! O número era **{number}**!")
         else:
-            await msg.reply("😢 Errou! Tente novamente!")
+            await msg.reply("😬 Errou! Tente novamente!")
 
     except Exception as e:
         await msg.reply(f"⚠️ Erro: {e}")
